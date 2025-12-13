@@ -98,13 +98,13 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                 ),
               ],
               backgroundColor: Colors.cyanAccent,
-              bottom: TabBar(
+              bottom: TabBar( //tab layout
                 tabs: _tabs,
                 controller: _tabController,
                 dividerHeight: 0,
               ),
             ),
-            body: TabBarView(
+            body: TabBarView( //view pager
               controller: _tabController,
               // ngay khi chạm thì sẽ xử lý drag ngay, còn start là khi kéo nhẹ mới bắt đầu xử lý
               children: _screen,
