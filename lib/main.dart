@@ -59,9 +59,9 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
               actions: [
                 InkWell(
                   onTap: () {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(SnackBar(content: Text("Snack Bar")));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Snack Bar"), showCloseIcon: true),
+                    );
                   },
                   child: Container(
                     margin: EdgeInsets.only(right: 10),
@@ -98,13 +98,15 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                 ),
               ],
               backgroundColor: Colors.cyanAccent,
-              bottom: TabBar( //tab layout
+              bottom: TabBar(
+                //tab layout
                 tabs: _tabs,
                 controller: _tabController,
                 dividerHeight: 0,
               ),
             ),
-            body: TabBarView( //view pager
+            body: TabBarView(
+              //view pager
               controller: _tabController,
               // ngay khi chạm thì sẽ xử lý drag ngay, còn start là khi kéo nhẹ mới bắt đầu xử lý
               children: _screen,
